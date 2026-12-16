@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Which Ukrainian City Are You?</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <main class="home panel">
+            <div class="hero homehero" data-photo="Ukrainian Carpathians">
+                <span>DISCOVER UKRAINE</span>
+            </div>
+            <section class="content centered">
+                <h1>Which Ukrainian City Are You?</h1>
+                <p>As a true Ukraine lover (that I'm sure you are), take an online quiz to determine which city you are!</p>
+                <a class="button" href="/quiz">
+                <strong>Take the Quiz</strong>
+                </a>
+                <hr>
+                <h2>Already taken the quiz?</h2>
+                <p>Enter your username to look up your result.</p>
+                <% if(error){ %>
+                <p class="error" role="alert">
+                <%= error %>
+                </p>
+                <% } %>
+                <form action="/lookup" method="post">
+                    <label for="username">Your username</label>
+                    <input id="username" name="username" maxlength="80" required placeholder="Enter your username">
+                    <button class="outline">Find my result</button>
+                </form>
+            </section>
+        </main>
+        <footer>
+            Made with love for Ukraine <span class="hearts">💙💛</span>
+            <details id="photo-credits" hidden>
+                <summary>Photo credits</summary>
+                <div id="photo-credit-list">
+                </div>
+            </details>
+        </footer>
+        <script src="/js/photos.js" defer>
+        </script>
+    </body>
+</html>

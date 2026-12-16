@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Take the quiz</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <main class="panel content">
+            <a href="/">← Home</a>
+            <p class="eyebrow">Discover Ukraine</p>
+            <h1>Find your Ukrainian city</h1>
+            <p>Choose one answer for each question.</p>
+            <% if(error){ %>
+            <p class="error" role="alert">
+            <%= error %>
+            </p>
+            <% } %>
+            <form method="post" action="/quiz">
+                <label for="username">Your username (choose a unique username)</label>
+                <input id="username" name="username" required maxlength="80" value="<%= values.username || '' %>">
+                <% const questions=[['personality','1. Are you:',['extrovert','introvert','ambivert'],['Extrovert','Introvert','Ambivert']],['interest','2. One thing you can’t live without:',['beach','bars','architecture'],['Beach','Bars, clubs, nightlife','Galleries, theaters, architecture, history']],['trait','3. You would describe yourself as:',['whimsical','joyful','mysterious','outgoing','thoughtful'],['Whimsical','Joyful','Mysterious','Outgoing','Thoughtful']]]; questions.forEach(([key,title,options,labels])=>{ %>
+                <fieldset>
+                    <legend>
+                    <%= title %>
+                    </legend>
+                    <% options.forEach((option,i)=>{ %>
+                    <label class="choice">
+                    <input type="radio" name="<%= key %>" value="<%= option %>" required <%= values[key]===option?'checked':'' %>>
+                    <%= labels[i] %>
+                    </label>
+                    <% }); %>
+                </fieldset>
+                <% }); %>
+                <button>Discover my city</button>
+            </form>
+        </main>
+        <footer>
+            Made with love for Ukraine <span class="hearts">💙💛</span>
+        </footer>
+    </body>
+</html>

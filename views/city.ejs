@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>You are <%= city.name %>!</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <main class="panel city">
+            <div class="hero cityhero <%= city.name.toLowerCase() %>" >
+                <img class="hero-image" src="/images/<%= city.localPhotos.hero %>" alt="<%= city.name %> city view">
+                <span>
+                <%= city.uk %>
+                </span>
+            </div>
+            <section class="content">
+                <a href="/">← Home</a>
+                <h1 class="centered">You are<%= city.name==='Odesa'?' ':'... ' %><%= city.name %>! <%= city.emoji %>
+                </h1>
+                <p class="intro">
+                <%= city.personality %>
+                </p>
+                <p>
+                <%= city.description %>
+                </p>
+                <section class="city-gallery" aria-label="City photo gallery">
+                    <div class="gallery-track" tabindex="0">
+                        <% city.localPhotos.gallery.forEach((photo,i)=>{ %>
+                        <figure>
+                            <img src="/images/<%= photo %>" alt="<%= city.name %> city view <%= i+1 %>" loading="lazy">
+                        </figure>
+                        <% }); %>
+                    </div>
+                    <div class="gallery-controls">
+                        <button type="button" data-gallery-step="-1" aria-label="Previous photo">&#8592;</button>
+                        <button type="button" data-gallery-step="1" aria-label="Next photo">&#8594;</button>
+                    </div>
+                </section>
+                <h2>
+                <%= city.name==='Odesa'?'Did you know?':'3 fun facts about '+city.name+':' %>
+                </h2>
+                <ol class="facts">
+                    <% city.facts.forEach(fact=>{ %>
+                    <li>
+                    <%= fact %>
+                    </li>
+                    <% }); %>
+                </ol>
+                <section class="weather">
+                    <h2>Current weather in <%= city.name %>
+                    </h2>
+                    <% if(weather){ %>
+                    <div class="temperature">
+                        <%= weather.temperature_2m %>°C
+                    </div>
+                    <p>Humidity: <%= weather.relative_humidity_2m %>% · Wind: <%= weather.wind_speed_10m %> km/h</p>
+                    <% }else{ %>
+                    <p>Weather is temporarily unavailable. Please try again later.</p>
+                    <% } %>
+                    <small>Weather data: <a href="https://open-meteo.com/">Open-Meteo</a>
+                    </small>
+                </section>
+                <h2>Places to discover</h2>
+                <div class="places">
+                    <% city.places.forEach(([name,description],i)=>{ %>
+                    <article>
+                        <% if(city.localPhotos.places[i]){ %>
+                        <figure>
+                            <img src="/images/<%= city.localPhotos.places[i] %>" alt="<%= name %>" loading="lazy">
+                        </figure>
+                        <% } else { %>
+                        <figure class="wiki-photo" data-photo="<%= city.photoTitles[i] %>">
+                            <div class="photo-placeholder">
+                                Loading photograph…
+                            </div>
+                        </figure>
+                        <% } %>
+                        <div>
+                            <h3>
+                            <%= name %>
+                            </h3>
+                            <p>
+                            <%= description %>
+                            </p>
+                        </div>
+                    </article>
+                    <% }); %>
+                </div>
+                <a class="button" href="/">Back to homepage</a>
+            </section>
+        </main>
+        <footer>
+            Made with love for Ukraine <span class="hearts">💙💛</span>
+            <details id="photo-credits" hidden>
+                <summary>Photo credits</summary>
+                <div id="photo-credit-list">
+                </div>
+            </details>
+        </footer>
+        <script src="/js/photos.js" defer>
+        </script>
+        <script src="/js/gallery.js" defer>
+        </script>
+    </body>
+</html>
