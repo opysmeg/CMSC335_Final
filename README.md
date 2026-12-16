@@ -10,4 +10,4 @@
 
 **Contact Email:** opysmeg@terpmail.umd.edu
 
-**Deployed App Link:** REPLACE WITH YOUR RENDER URL
+**Deployed App Link:** (https://cmsc335-final-lv9b.onrender.com)
